@@ -3,35 +3,34 @@
  * @brief Account component for in-game registration.
  */
 
-// Ensures client-side execution.
 'use client';
 
 // Required Imports
 import React, { useState, useRef } from "react";
-import Link from 'next/link';
+//import Link from 'next/link';
+import { useRouter } from "next/navigation";
 import HCaptcha from '@hcaptcha/react-hcaptcha';
+import { useSupabase } from "@/utils/supabase-provider";
 
-/**
- * Account component facilitates in-game user registration.
- * 
- * @returns {ReactNode} The rendered registration component.
- */
-export default function Account() {
 
+export default function register() {
+
+  const { supabase } = useSupabase();
+
+  const router = useRouter();
 
   /** @var {boolean} loading - State indicating if authentication is in progress. */
   const [loading, setLoading] = useState(false);
+
+  const [error, setError] = useState("");
 
   const [passwordVerifyError, isPasswordError] = useState(false);
 
   const [emailValidateError, isEmailError] = useState(false);
 
-  /** @var {string} captchaToken - Token from the captcha verification. */
-  const [captchaToken, setCaptchaToken] = useState();
+  const [captchaError, isCaptchaError] = useState(false);
 
-  const captcha = useRef();
-
-
+  
 
   /** BOYS... */
 
@@ -59,23 +58,83 @@ export default function Account() {
    */
   const [matchingPassword, setMatchingPassword] = useState('');
 
-  const submitHandler = () => {
-    
-    if(password !== matchingPassword) {
-      isPasswordError(true);
+  /**
+   * @fn setCaptchaToken
+   * @brief allows for the use of a captcha token
+   * 
+   * @param captchaToken - the captcha token state lol idk
+   */
+  const [captchaToken, setCaptchaToken] = useState();
+  
+  const captcha = useRef();
+
+
+  const validatePassword = (password, matchingPassword) => {
+    if(password === matchingPassword) {
+      return password.length >= 8; // NEED TO SET PARAMETERS SO PASSWORDS DO NOT EXCEED SQL INT LIMITS
     }
-    else {
-      isPasswordError(false);
-    }
+    return false;
+  }
+
+
+  const createAccount = async (email, password) => {
+    try {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+        });
+
+        if(error) {
+          throw error;
+        }
+
+        return null;
+      } catch (error) {
+        return error.message;
+      }
+  };
+
+  const submitHandler = async (e) => {
+    e.preventDefault();
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     if (!emailRegex.test(email)) {
       isEmailError(true);
+      return;
     }
     else {
       isEmailError(false);
     }
     
+    if(!validatePassword(password, matchingPassword)) {
+      isPasswordError(true);
+      return;
+    }
+    else {
+      isPasswordError(false);
+    }
+
+    if(!captchaToken) {
+      isCaptchaError(true);
+      return;
+    }
+    else {
+      isCaptchaError(false);
+    }
+
+    try {
+      const error = await createAccount(email, password);
+
+      if(error) {
+        throw new Error("Invalid email or password")
+      }
+      router.push("/home"); //HANDLE 429 Responses (front end wise)
+    } catch (error) {
+      setError(error.message);
+    }
+
+    setLoading(false);
   }
 
   
@@ -123,7 +182,7 @@ export default function Account() {
           {/* end of password verification section */}
 
           {/* start of captcha section */}
-          <div className="flex items-center justify-center">
+          <div className="mb-4 flex items-center justify-center">
             <HCaptcha
               ref={captcha}
               sitekey="5aae81c8-f287-4089-8834-13ffa125290a"
@@ -132,10 +191,10 @@ export default function Account() {
               }}
             />
           </div>
+          {/* end of the captcha section */}
 
           {/* start of submission button section */}
 
-          
           <div>
             <button
               type="submit"
@@ -172,6 +231,9 @@ export default function Account() {
         )}
         {passwordVerifyError && (
           <p className="mt-4 text-red-500 text-sm">Your passwords do not match. Please try again</p>
+        )}
+        {captchaError && (
+          <p className="mt-4 text-red-500 text-sm">Please complete the captcha</p>
         )}
         
       </div>

@@ -80,7 +80,7 @@ export default function SignInForm() {
    * @returns {boolean} True if password is valid, false otherwise.
    */
   const validatePassword = (password) => {
-    return password.length >= 6;
+    return password.length >= 8;
   };
 
   /**
