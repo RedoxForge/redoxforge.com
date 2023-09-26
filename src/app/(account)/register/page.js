@@ -129,7 +129,7 @@ export default function register() {
       if(error) {
         throw new Error("Invalid email or password")
       }
-      router.push("/home"); //HANDLE 429 Responses (front end wise)
+      router.push("/home"); //HANDLE 429 Responses (frontend wise)
     } catch (error) {
       setError(error.message);
     }
