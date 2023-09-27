@@ -6,7 +6,7 @@
 'use client';
 
 // Required Imports
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 //import Link from 'next/link';
 import { useRouter } from "next/navigation";
 import HCaptcha from '@hcaptcha/react-hcaptcha';
@@ -29,6 +29,7 @@ export default function register() {
   const [emailValidateError, isEmailError] = useState(false);
 
   const [captchaError, isCaptchaError] = useState(false);
+
 
   
 
@@ -79,11 +80,10 @@ export default function register() {
 
   const createAccount = async (email, password) => {
     try {
-        const { data, error } = await supabase.auth.signUp({
+        const { session, error } = await supabase.auth.signUp({
           email,
           password,
         });
-
         if(error) {
           throw error;
         }
@@ -94,48 +94,49 @@ export default function register() {
       }
   };
 
+
   const submitHandler = async (e) => {
     e.preventDefault();
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(email)) {
-      isEmailError(true);
-      return;
-    }
-    else {
-      isEmailError(false);
-    }
+    setLoading(true);
     
-    if(!validatePassword(password, matchingPassword)) {
-      isPasswordError(true);
-      return;
-    }
-    else {
-      isPasswordError(false);
-    }
-
-    if(!captchaToken) {
-      isCaptchaError(true);
-      return;
-    }
-    else {
-      isCaptchaError(false);
-    }
-
     try {
-      const error = await createAccount(email, password);
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      if(error) {
-        throw new Error("Invalid email or password")
-      }
-      router.push("/home"); //HANDLE 429 Responses (frontend wise)
+        if (!emailRegex.test(email)) {
+            isEmailError(true);
+            return;
+        }
+        isEmailError(false);
+
+        if (!validatePassword(password, matchingPassword)) {
+            isPasswordError(true);
+            return;
+        }
+        isPasswordError(false);
+
+        if (!captchaToken) {
+            isCaptchaError(true);
+            return;
+        }
+        isCaptchaError(false);
+
+        const error = await createAccount(email, password);
+        if (error) {
+            throw new Error("Invalid email or password");
+        }
+        
+        const user = supabase.auth.user();
+        if (!user) {
+            router.push('/register/verifyEmail');
+        }
+
     } catch (error) {
-      setError(error.message);
+        setError(error.message);
+        console.error('Error in submitHandler:', error);
+    } finally {
+        setLoading(false);
     }
-
-    setLoading(false);
-  }
+  };
 
   
 
