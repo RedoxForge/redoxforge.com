@@ -80,20 +80,18 @@ export default function register() {
 
   const createAccount = async (email, password) => {
     try {
-        const { session, error } = await supabase.auth.signUp({
+        const { user, error } = await supabase.auth.signUp({
           email,
           password,
         });
         if(error) {
-          throw error;
+          return {error: error.message };
         }
-
-        return null;
+        return  user;
       } catch (error) {
-        return error.message;
+        return {error: error.message};
       }
   };
-
 
   const submitHandler = async (e) => {
     e.preventDefault();
@@ -119,17 +117,21 @@ export default function register() {
             return;
         }
         isCaptchaError(false);
-
+        console.log("we are here 0")
         const error = await createAccount(email, password);
+        console.log("we are here 1");
+        const user = await supabase.auth.getUser();
+        console.log("we are here 2");
+        console.log('User Object:', user);
+        if(user?.email_confirmed_at !== null) {
+          router.push("/home");
+        }
+        else {
+          router.push("/404")
+        }
         if (error) {
             throw new Error("Invalid email or password");
         }
-        
-        const user = supabase.auth.user();
-        if (!user) {
-            router.push('/register/verifyEmail');
-        }
-
     } catch (error) {
         setError(error.message);
         console.error('Error in submitHandler:', error);
