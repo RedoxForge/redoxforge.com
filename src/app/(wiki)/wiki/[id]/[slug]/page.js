@@ -139,7 +139,7 @@ export default function WikiPage() {
         console.error('Received null data from the server while saving page');
       }
       setEditMode(false);
-      router.push(`/wiki/${id}/${name}`);
+      router.push(`wiki/${id}/${name}`);
     } catch (error) {
       console.error('Error during onSave:', error);
     }

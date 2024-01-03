@@ -5,7 +5,7 @@ import React, { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useSupabase } from "@/utils/supabase-provider";
 
-export default function verifyEmail() {
+export default function visibleerifyEmail() {
 
     
 }

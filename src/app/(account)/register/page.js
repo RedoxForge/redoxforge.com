@@ -3,7 +3,7 @@
  * @brief Account component for in-game registration.
  */
 
-'use client';
+'use client'
 
 // Required Imports
 import React, { useState, useRef, useEffect } from "react";
@@ -13,7 +13,7 @@ import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { useSupabase } from "@/utils/supabase-provider";
 
 
-export default function register() {
+export default function Register() {
 
   const { supabase } = useSupabase();
 

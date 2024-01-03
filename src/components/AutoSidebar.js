@@ -236,7 +236,7 @@ const Sidebar = ({ visible, items, group }) => {
         <div>
           {newItem?.map((item, index) => (
             <div key={item.id}>
-              <NavItem to={`wiki/${group}/${item.name}`}>
+              <NavItem to={`${item.name}`}>
                 {item.name?.replace(/-/g, ' ')}
               </NavItem>
             </div>
