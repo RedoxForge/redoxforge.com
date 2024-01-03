@@ -67,7 +67,7 @@ const UserHeader = ({ user, loading, wiki }) => {
     </div>
   );
 
-  const UserDisplay = ({ statusText, statusColor, loginLinkText, registerLinkText, loginHref, registerHref, imageLoader, src }) => (
+  const UserDisplay = ({ statusText, statusColor, loginLinkText, registerLinkText, linkText, loginHref, registerHref, imageLoader, src }) => (
     <div className="flex items-center justify-center space-x-4 text-xs">
       <Image
         className="bg-accent dark:bg-dark-accent bg-opacity-50 rounded"
@@ -78,23 +78,34 @@ const UserHeader = ({ user, loading, wiki }) => {
         height={35}
       />
       <div className="flex flex-col items-start">
-        <div className="space-x-1">
+        <div className="space-x-0">
         <p className={statusColor === "red" ? "text-red-500" : "text-green-500"}>{statusText}</p>
-        <Link
-          className="hover:underline"
-          href={loginHref}
-          rel="prefetch"
-        >
-          {loginLinkText}
-        </Link>
-        <span>|</span>
-        <Link
-          className="hover:underline"
-          href={registerHref}
-          rel="prefetch"
-        >
-          {registerLinkText}
-        </Link>
+        {!user ? (
+          <>
+            <Link
+              className="hover:underline"
+              href={loginHref}
+              rel="prefetch"
+            >
+              {loginLinkText}
+            </Link>
+            <span> | </span>
+            <Link
+              className="hover:underline"
+              href={registerHref}
+              rel="prefetch"
+            >
+              {registerLinkText}
+            </Link>
+          </>
+        ) : (
+          <Link
+            className="hover:underline"
+            href="/account"
+          >
+            {linkText}
+          </Link>
+        )}
         </div>
       </div>
     </div>
@@ -120,8 +131,11 @@ const UserHeader = ({ user, loading, wiki }) => {
       statusColor="green"
       linkText={name ? name : ' '}
       href="/account"
+      loginHref="/login"
+      registerHref="/register"
       imageLoader={imageLoader}
       src={name}
+      
     />
   );
 
