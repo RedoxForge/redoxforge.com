@@ -220,7 +220,7 @@ const Sidebar = ({ visible, items, group }) => {
                   <Draggable key={item.id} draggableId={String(item.id)} index={index}>
                     {(provided) => (
                       <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                        <NavItem to={`wiki/${group}/${item.name}`}>
+                        <NavItem to={`${item.name}`}>
                           {item.name?.replace(/-/g, ' ')}
                         </NavItem>
                       </div>
