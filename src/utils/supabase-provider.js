@@ -14,7 +14,7 @@ export default function SupabaseProvider({ children }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(() => {
-      router.refresh()
+      //router.refresh() (this causes autorefresh issue )
     })
 
     return () => {
