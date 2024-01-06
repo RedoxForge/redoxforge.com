@@ -11,6 +11,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { useSupabase } from "@/utils/supabase-provider";
+import { AuthApiError } from "@supabase/supabase-js";
 
 export default function Register() {
 
@@ -29,8 +30,6 @@ export default function Register() {
 
   const [captchaError, isCaptchaError] = useState(false);
 
-
-  
 
   /** BOYS... */
 
@@ -76,20 +75,21 @@ export default function Register() {
     return false;
   }
 
-
   const createAccount = async (email, password) => {
     try {
-        const { user, error } = await supabase.auth.signUp({
-          email,
-          password,
-        });
-        if(error) {
-          return {error: error.message };
-        }
-        return  user;
-      } catch (error) {
-        return {error: error.message};
+      const { user, error } = await supabase.auth.signUp({
+        email,
+        password,
+      });
+  
+      if (error) {
+        throw new Error(error.message);
       }
+  
+      return user;
+    } catch (error) {
+      throw new Error(error.message);
+    }
   };
 
   const submitHandler = async (e) => {
@@ -116,24 +116,31 @@ export default function Register() {
             return;
         }
         isCaptchaError(false);
-        console.log("we are here 0")
-        const error = await createAccount(email, password);
-        console.log("we are here 1");
-        const user = await supabase.auth.getUser();
-        console.log("we are here 2");
-        console.log('User Object:', user);
-        if(user?.email_confirmed_at !== null) {
-          router.push("/home");
+        //create new user
+        try {
+            const user = await createAccount(email, password);
+        } catch (error) {
+            console.error("Error in createAccount:", error.message);
+            throw error;
         }
-        else {
-          router.push("/404")
-        }
+
+        //attempt to sign in (this will cause an error)
+        const { user, error } = await supabase.auth.signInWithPassword({
+            email,
+            password,
+        });
         if (error) {
-            throw new Error("Invalid email or password");
+            throw error;
         }
+
     } catch (error) {
+      if(error instanceof AuthApiError && error.message === "Email not confirmed") {
+        console.log("Email not confirmed. Redirecting to verifyEmail page...");
+        router.push("register/verifyEmail");
+      } else {
         setError(error.message);
         console.error('Error in submitHandler:', error);
+      }
     } finally {
         setLoading(false);
     }

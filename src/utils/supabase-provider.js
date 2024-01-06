@@ -14,7 +14,7 @@ export default function SupabaseProvider({ children }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(() => {
-      //router.refresh() (this causes autorefresh issue )
+      //router.refresh() (this causes infinite auto refresh loop when 404 status code is triggered)
     })
 
     return () => {
