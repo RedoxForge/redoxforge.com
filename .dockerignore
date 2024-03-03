@@ -1,0 +1,7 @@
+.git
+.results
+scripts
+node_modules
+.env
+.env.local
+.env.*
