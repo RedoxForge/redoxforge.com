@@ -5,7 +5,7 @@ services:
     container_name: next-net1 #name for the docker file this is used by other continers for inter-container-communication
     build:
       context: ./ #defines the root file of your website. 
-      dockerfile: prod.Dockerfile #This is the dockerfile used to build and run your nextjs server
+      dockerfile: prod.Dockerfile # This is the dockerfile used to build and run your nextjs server
       args:
         NEXT_PUBLIC_SUPABASE_URL: # put the url of the api endpoint here
         NEXT_PUBLIC_SUPABASE_ANON_KEY: # put the api endpoint hkey here
