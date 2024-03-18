@@ -7,29 +7,15 @@ on:
     branches: [ "main" ]
 
 jobs:
+
   build:
+
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v3
-
-    - name: Set up Docker BuildKit
+    - name: Build the Docker image
       run: |
-        echo "DOCKER_BUILDKIT=1" >> $GITHUB_ENV
-
-    - name: Create secret files
-      run: |
-        echo "${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" > supabase_url.secret
-        echo "${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" > supabase_anon_key.secret
-
-    - name: Build the Docker image with BuildKit and secrets
-      run: |
-        docker build . --file prod.Dockerfile --tag redoxforge-docker:$(date +%s) \
-          --secret id=NEXT_PUBLIC_SUPABASE_URL,src=supabase_url.secret \
-          --secret id=NEXT_PUBLIC_SUPABASE_ANON_KEY,src=supabase_anon_key.secret
-
-    - name: Cleanup secret files
-      if: always()
-      run: |
-        rm -f supabase_url.secret supabase_anon_key.secret
-
+        docker build . --file prod.Dockerfile --tag redoxforge-docker:$(date +%s)
+          --secret "NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" \
+          --secret "NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}"
