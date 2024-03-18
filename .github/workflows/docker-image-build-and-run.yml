@@ -3,7 +3,7 @@ name: Docker Build and Run
 on:
   push:
     branches:
-      - main  # Set to your default branch
+      - main 
   pull_request:
     branches:
       - main
@@ -29,9 +29,3 @@ jobs:
         build-args: |
           NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-    
-    # Optional: Debugging - Echo the secrets
-    - name: Debug - Echo Public Secrets
-      run: |
-        echo "NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}"
-        echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}"
