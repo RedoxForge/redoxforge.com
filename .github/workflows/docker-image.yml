@@ -24,7 +24,7 @@ jobs:
 
     - name: Build the Docker image with BuildKit and secrets
       run: |
-        docker build . --file Dockerfile --tag redoxforge-docker:$(date +%s) \
+        docker build . --file prod.Dockerfile --tag redoxforge-docker:$(date +%s) \
           --secret id=NEXT_PUBLIC_SUPABASE_URL,src=supabase_url.secret \
           --secret id=NEXT_PUBLIC_SUPABASE_ANON_KEY,src=supabase_anon_key.secret
 
