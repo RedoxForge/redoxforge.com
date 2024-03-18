@@ -12,15 +12,21 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    
-    # Build the Docker image
+
+    # Write the GitHub secrets to temporary files
+    - name: Prepare secrets
+      run: |
+        echo "${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" > NEXT_PUBLIC_SUPABASE_URL.secret
+        echo "${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" > NEXT_PUBLIC_SUPABASE_ANON_KEY.secret
+
+    # Build the Docker image with secrets
     - name: Build the Docker image
       run: |
         docker build . \
           --file prod.Dockerfile \
           --tag next-app:${{ github.run_number }} \
-          --secret NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }} \
-          --secret NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          --secret id=NEXT_PUBLIC_SUPABASE_URL,src=NEXT_PUBLIC_SUPABASE_URL.secret \
+          --secret id=NEXT_PUBLIC_SUPABASE_ANON_KEY,src=NEXT_PUBLIC_SUPABASE_ANON_KEY.secret
 
     # Run the Docker container
     - name: Run the Docker container
@@ -30,3 +36,8 @@ jobs:
           -p 3000:3000 \
           next-app:${{ github.run_number }}
 
+    # Cleanup secret files
+    - name: Cleanup secrets
+      if: always()
+      run: |
+        rm -f NEXT_PUBLIC_SUPABASE_URL.secret NEXT_PUBLIC_SUPABASE_ANON_KEY.secret
