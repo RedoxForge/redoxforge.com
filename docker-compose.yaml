@@ -22,7 +22,7 @@ services:
 ###############################
 
   nginx:
-    image: jjmoner17/nginx-net5:latest
+    image: jjmoner17/nginx-net1:latest
     container_name: nginx-net1
     restart: unless-stopped
     pull_policy: always
