@@ -10,6 +10,7 @@ services:
     container_name: tunnel-net1
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
+    pull_policy: always
     command: tunnel run
     networks:
       - net1-frontend
@@ -37,17 +38,14 @@ services:
 #          BACKEND            #
 ###############################
 
-  next-net1:
+  next-net5:
     container_name: next-net1
-    build:
-      context: ./
-      dockerfile: prod.Dockerfile
-      args:
-        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
-        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+    image: jjmoner17/next-net1:latest
+    pull_policy: always
     restart: unless-stopped
     networks:
       - net1-backend
+
 
 
 networks:
