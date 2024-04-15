@@ -15,7 +15,7 @@ services:
     networks:
       - net1-frontend
     environment:
-      - TUNNEL_TOKEN: ${CLOUDFLARED_TUNNEL_TOKEN}
+      TUNNEL_TOKEN: ${CLOUDFLARED_TUNNEL_TOKEN}
 
 ###############################
 #        MIDDLEWARE           #
@@ -38,9 +38,9 @@ services:
 #          BACKEND            #
 ###############################
 
-  next-net5:
+  next-net1:
     container_name: next-net1
-    image: jjmoner17/next-net1:latest
+    image: jjmoner17/redoxforge-website-main:latest
     pull_policy: always
     restart: unless-stopped
     networks:
