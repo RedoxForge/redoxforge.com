@@ -3,13 +3,13 @@ name: Docker Build and Run
 on:
   push:
     branches:
-      - main 
+      - "*" 
   pull_request:
     branches:
-      - main
+      - "*"
 
 jobs:
-  build-and-run:
+  compile-image-and-run:
     runs-on: ubuntu-latest
     
     steps:
@@ -25,7 +25,7 @@ jobs:
         context: ./
         file: ./prod.Dockerfile
         load: true
-        tags: your-image-name:latest
+        tags: this-does-not-matter-it-will-not-be-deployed
         build-args: |
           NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}

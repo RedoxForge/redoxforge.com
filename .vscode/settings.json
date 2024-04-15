@@ -1,5 +1,10 @@
 {
     "editor.codeActionsOnSave": {},
     "files.autoSave": "afterDelay",
-    "cSpell.autoFormatConfigFile": true
+    "cSpell.autoFormatConfigFile": true,
+    "cSpell.words": [
+        "Buildx",
+        "redoxforge",
+        "SUPABASE"
+    ]
 }

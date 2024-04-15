@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+
+###############################
+#         FRONTEND            #
+###############################
+
+  cloudflared:
+    container_name: tunnel-net1
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel run
+    networks:
+      - net1-frontend
+    environment:
+      - TUNNEL_TOKEN: ${CLOUDFLARED_TUNNEL_TOKEN}
+
+###############################
+#        MIDDLEWARE           #
+###############################
+
+  nginx:
+    image: jjmoner17/nginx-net5:latest
+    container_name: nginx-net1
+    restart: unless-stopped
+    pull_policy: always
+    depends_on:
+      - next-net1
+    networks:
+      - net1-frontend
+      - net1-backend
+
+
+
+###############################
+#          BACKEND            #
+###############################
+
+  next-net1:
+    container_name: next-net1
+    build:
+      context: ./
+      dockerfile: prod.Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+    restart: unless-stopped
+    networks:
+      - net1-backend
+
+
+networks:
+  net1-frontend: {}
+  net1-backend: {}
