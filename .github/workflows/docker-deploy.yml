@@ -50,6 +50,6 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: ./nginx
-          file: ./nginx-net1/Dockerfile
+          file: ./nginx/Dockerfile
           push: true
           tags: ${{ secrets.DOCKER_HUB_USERNAME }}/nginx-net1:latest
