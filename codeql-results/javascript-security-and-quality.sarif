@@ -6049,9 +6049,9 @@
         "locations" : [ {
           "physicalLocation" : {
             "artifactLocation" : {
-              "uri" : "src/utils/supabase-provider.js",
+              "uri" : "src/middleware.js",
               "uriBaseId" : "%SRCROOT%",
-              "index" : 62
+              "index" : 60
             }
           }
         } ],
@@ -6072,9 +6072,9 @@
         "locations" : [ {
           "physicalLocation" : {
             "artifactLocation" : {
-              "uri" : "src/middleware.js",
+              "uri" : "src/utils/supabase-provider.js",
               "uriBaseId" : "%SRCROOT%",
-              "index" : 60
+              "index" : 62
             }
           }
         } ],
@@ -6233,9 +6233,9 @@
         "locations" : [ {
           "physicalLocation" : {
             "artifactLocation" : {
-              "uri" : "src/app/(account)/reset-password/page.js",
+              "uri" : "src/app/announcement/%5Bid%5D/page.js",
               "uriBaseId" : "%SRCROOT%",
-              "index" : 4
+              "index" : 10
             }
           }
         } ],
@@ -6256,9 +6256,9 @@
         "locations" : [ {
           "physicalLocation" : {
             "artifactLocation" : {
-              "uri" : "src/app/announcement/%5Bid%5D/page.js",
+              "uri" : "src/app/(account)/reset-password/page.js",
               "uriBaseId" : "%SRCROOT%",
-              "index" : 10
+              "index" : 4
             }
           }
         } ],
@@ -6555,9 +6555,9 @@
         "locations" : [ {
           "physicalLocation" : {
             "artifactLocation" : {
-              "uri" : "src/components/SubBackground.js",
+              "uri" : "src/app/how-to-join/page.js",
               "uriBaseId" : "%SRCROOT%",
-              "index" : 59
+              "index" : 45
             }
           }
         } ],
@@ -6578,9 +6578,9 @@
         "locations" : [ {
           "physicalLocation" : {
             "artifactLocation" : {
-              "uri" : "src/app/how-to-join/page.js",
+              "uri" : "src/components/SubBackground.js",
               "uriBaseId" : "%SRCROOT%",
-              "index" : 45
+              "index" : 59
             }
           }
         } ],
@@ -6762,9 +6762,9 @@
         "locations" : [ {
           "physicalLocation" : {
             "artifactLocation" : {
-              "uri" : "src/app/user/%5Bid%5D/page.js",
+              "uri" : "src/app/(wiki)/wiki/%5Bid%5D/page.js",
               "uriBaseId" : "%SRCROOT%",
-              "index" : 13
+              "index" : 39
             }
           }
         } ],
@@ -6785,9 +6785,9 @@
         "locations" : [ {
           "physicalLocation" : {
             "artifactLocation" : {
-              "uri" : "src/app/(wiki)/wiki/%5Bid%5D/page.js",
+              "uri" : "src/app/user/%5Bid%5D/page.js",
               "uriBaseId" : "%SRCROOT%",
-              "index" : 39
+              "index" : 13
             }
           }
         } ],
