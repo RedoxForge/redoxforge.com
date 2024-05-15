@@ -47,6 +47,8 @@ spec:
         image: jjmoner17/nginx-net1:latest
         ports:
         - containerPort: 80
+      imagePullSecrets:
+        - name: dockerhub-secret
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -68,6 +70,8 @@ spec:
         image: jjmoner17/redoxforge-website-main:latest
         ports:
         - containerPort: 3000
+      imagePullSecrets:
+        - name: dockerhub-secret
 ---
 apiVersion: v1
 kind: Service
