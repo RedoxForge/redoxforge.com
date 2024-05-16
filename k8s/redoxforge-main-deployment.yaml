@@ -131,34 +131,6 @@ spec:
       targetPort: 3000
   type: ClusterIP
 ---
-apiVersion: v1
-kind: Service
-metadata:
-  name: nginx
-  namespace: redoxforge-webservices-main
-spec:
-  selector:
-    app: nginx
-  ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 80
-  type: ClusterIP
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: next-net1
-  namespace: redoxforge-webservices-main
-spec:
-  selector:
-    app: next-net1
-  ports:
-    - protocol: TCP
-      port: 3000
-      targetPort: 3000
-  type: ClusterIP
----
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
