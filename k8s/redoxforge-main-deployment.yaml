@@ -170,6 +170,9 @@ spec:
     - podSelector:
         matchLabels:
           app: nginx
+    - podSelector:
+        matchLabels:
+          app: cloudflared
     ports:
     - protocol: TCP
       port: 3000
