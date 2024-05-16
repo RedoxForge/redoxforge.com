@@ -18,12 +18,12 @@ spec:
   replicas: 2
   selector:
     matchLabels:
-      pod: cloudflared
+      app: cloudflared
   template:
     metadata:
       creationTimestamp: null
       labels:
-        pod: cloudflared
+        app: cloudflared
     spec:
       containers:
       - command:
