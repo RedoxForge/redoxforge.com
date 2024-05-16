@@ -11,6 +11,9 @@ metadata:
     app: cloudflared
   name: cloudflared
   namespace: redoxforge-webservices-main
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: cloudflared=cloudflare/cloudflared:latest
+    argocd-image-updater.argoproj.io/cloudflared.update-strategy: digest
 spec:
   replicas: 2
   selector:
@@ -51,6 +54,9 @@ kind: Deployment
 metadata:
   name: nginx
   namespace: redoxforge-webservices-main
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: nginx=jjmoner17/nginx-net1:latest
+    argocd-image-updater.argoproj.io/nginx.update-strategy: digest
 spec:
   replicas: 1
   selector:
@@ -74,6 +80,9 @@ kind: Deployment
 metadata:
   name: next-net1
   namespace: redoxforge-webservices-main
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: next-net1=jjmoner17/redoxforge-website-main:latest
+    argocd-image-updater.argoproj.io/next-net1.update-strategy: digest
 spec:
   replicas: 1
   selector:
