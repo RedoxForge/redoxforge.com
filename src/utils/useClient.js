@@ -10,7 +10,7 @@ export const useUser = (supabase) => {
             data: { user },
           } = await supabase.auth.getUser();
       if (user) {
-        setUser(user ?? null);
+        setUser(user);
       }
       setLoading(false);
     };
