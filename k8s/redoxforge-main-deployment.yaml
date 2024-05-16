@@ -7,8 +7,6 @@ metadata:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
-    app: cloudflared
   name: cloudflared
   namespace: redoxforge-webservices-main
   annotations:
@@ -86,7 +84,7 @@ metadata:
     argocd-image-updater.argoproj.io/next-net1.update-strategy: digest
     argocd-image-updater.argoproj.io/next-net1.pull-secret: dockerhub-secret
 spec:
-  replicas: 1
+  replicas: 8
   selector:
     matchLabels:
       app: next-net1
