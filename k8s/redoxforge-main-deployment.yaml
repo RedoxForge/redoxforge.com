@@ -134,16 +134,91 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: allow-all-in-namespace
+  name: allow-nginx-access
   namespace: redoxforge-webservices-main
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app: nginx
   policyTypes:
   - Ingress
-  - Egress
   ingress:
   - from:
-    - podSelector: {}
+    - podSelector:
+        matchLabels:
+          app: cloudflared
+    - podSelector:
+        matchLabels:
+          app: next-net1
+    ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-next-net1-access
+  namespace: redoxforge-webservices-main
+spec:
+  podSelector:
+    matchLabels:
+      app: next-net1
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: nginx
+    - podSelector:
+        matchLabels:
+          app: cloudflared
+    ports:
+    - protocol: TCP
+      port: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-nginx-egress
+  namespace: redoxforge-webservices-main
+spec:
+  podSelector:
+    matchLabels:
+      app: nginx
+  policyTypes:
+  - Egress
   egress:
   - to:
-    - podSelector: {}
+    - podSelector:
+        matchLabels:
+          app: cloudflared
+    - podSelector:
+        matchLabels:
+          app: next-net1
+    ports:
+    - protocol: TCP
+      port: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-next-net1-egress
+  namespace: redoxforge-webservices-main
+spec:
+  podSelector:
+    matchLabels:
+      app: next-net1
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: nginx
+    - podSelector:
+        matchLabels:
+          app: cloudflared
+    ports:
+    - protocol: TCP
+      port: 80
