@@ -22,9 +22,9 @@ jobs:
           username: ${{ secrets.DOCKER_HUB_USERNAME }}
           password: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
 
-      - name: Get the date
-        id: get-date
-        run: echo "DATE_TAG=$('%Y%m%d%H%M%S')" >> $GITHUB_ENV
+      - name: Extract commit hash
+        id: vars
+        run: echo "::set-output name=commit_hash::$(echo ${{ github.sha }} | cut -c1-7)"
 
       - name: Push next Docker Image
         uses: docker/build-push-action@v5.3.0
@@ -33,7 +33,7 @@ jobs:
           file: ./prod.Dockerfile
           push: true
           tags: |
-            ${{ secrets.DOCKER_HUB_USERNAME }}/redoxforge-website-main:${{ env.DATE_TAG }}
+            ${{ secrets.DOCKER_HUB_USERNAME }}/redoxforge-website-main:${{ steps.vars.outputs.commit_hash }}
             ${{ secrets.DOCKER_HUB_USERNAME }}/redoxforge-website-main:latest
           build-args: |
             NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
