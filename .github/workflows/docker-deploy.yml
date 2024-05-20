@@ -105,10 +105,10 @@ jobs:
           sed -i 's|image: jjmoner17/redoxforge-website-main:.*|image: jjmoner17/redoxforge-website-main:${{ steps.vars.outputs.commit_hash }}|g' ./k8s/redoxforge-main-deployment.yaml 
           sed -i 's|image: jjmoner17/nginx-net1:.*|image: jjmoner17/nginx-net1:${{ steps.vars.outputs.commit_hash }}|g' ./k8s/redoxforge-main-deployment.yaml 
       
-          - name: Commit and push updated manifest
-          run: |
-            git config --global user.name 'github-actions'
-            git config --global user.email 'github-actions@github.com'
-            git add ./k8s/redoxforge-main-deployment.yaml
-            git commit -m "Update deployment manifest. TAG: ${{ steps.vars.outputs.commit_hash }}"
-            git push origin main
+      - name: Commit and push updated manifest
+        run: |
+          git config --global user.name 'github-actions'
+          git config --global user.email 'github-actions@github.com'
+          git add ./k8s/redoxforge-main-deployment.yaml
+          git commit -m "Update deployment manifest. TAG: ${{ steps.vars.outputs.commit_hash }}"
+          git push origin main
