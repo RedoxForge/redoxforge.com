@@ -84,7 +84,7 @@ metadata:
     argocd-image-updater.argoproj.io/next-net1.update-strategy: digest
     argocd-image-updater.argoproj.io/next-net1.pull-secret: dockerhub-secret
 spec:
-  replicas: 8
+  replicas: 1
   selector:
     matchLabels:
       app: next-net1
