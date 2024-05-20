@@ -68,7 +68,7 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: jjmoner17/nginx-net1:f3545e5
+        image: jjmoner17/nginx-net1:319da81
         ports:
         - containerPort: 80
       imagePullSecrets:
@@ -95,7 +95,7 @@ spec:
     spec:
       containers:
       - name: next-net1
-        image: jjmoner17/redoxforge-website-main:f3545e5
+        image: jjmoner17/redoxforge-website-main:319da81
         ports:
         - containerPort: 3000
       imagePullSecrets:
