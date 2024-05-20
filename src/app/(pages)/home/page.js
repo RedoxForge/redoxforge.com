@@ -155,7 +155,7 @@ export default function Home() {
       <Header />
 
       <div className="flex flex-col items-center justify-between overflow-hidden ">
-        <h1 className="text-2xl font-bold text-text-color dark:text-dark-text-color text-center mt-5 border-b-2 border-theme-color pb-1">Announcements</h1>
+        <h1 className="text-2xl font-bold text-text-color dark:text-dark-text-color text-center mt-5 border-b-2 border-theme-color pb-1">Announcements test</h1>
         <div className="relative container mx-auto flex flex-wrap items-center justify-center py-2 mt-2 min-h-915 lg:min-h-835">
           {paginatedAnnouncements.map((announcement, index) => {
             const isSingleCardRow = PAGE_SIZE > 1 && paginatedAnnouncements.length < PAGE_SIZE && index === paginatedAnnouncements.length - 1 && announcements.length % PAGE_SIZE === 2;
