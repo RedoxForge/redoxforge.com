@@ -93,6 +93,8 @@ jobs:
     needs: [check-if-manifest-update, push-to-registry-next, push-to-registry-nginx]
     if: needs.check-if-manifest-update.outputs.is-github-actions == 'false'
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4.1.6
 
       - name: Extract commit hash
         id: vars
