@@ -5,10 +5,30 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
+
+  check-if-manifest-update:
+    runs-on: ubuntu-latest
+    outputs:
+      is-github-actions: ${{ steps.check-actor.outputs.is-github-actions}}
+    steps:
+    - name: Check if commit is from Github Actions
+      id: check-actor
+      run: |
+        if [[ "${{ github.actor }}" == "github-actions" ]]; then
+          echo "Commit is made by GitHub Actions, exiting..."
+          echo "::set-output name=is-github-actions::true"
+        else
+          echo "::set-output name=is-github-actions::false"
+        fi
 
   push-to-registry-next:
     runs-on: ubuntu-latest
+    needs: [check-if-manifest-update]
+    if: needs.check-if-manifest-update.outputs.is-github-actions == 'false'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4.1.6
@@ -42,6 +62,8 @@ jobs:
 
   push-to-registry-nginx:
     runs-on: ubuntu-latest
+    needs: [check-if-manifest-update]
+    if: needs.check-if-manifest-update.outputs.is-github-actions == 'false'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4.1.6
@@ -52,10 +74,39 @@ jobs:
           username: ${{ secrets.DOCKER_HUB_USERNAME }}
           password: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
 
+      - name: Extract commit hash
+        id: vars
+        run: echo "::set-output name=commit_hash::$(echo ${{ github.sha }} | cut -c1-7)"
+
       - name: Push Nginx Docker Image
         uses: docker/build-push-action@v5.3.0
         with:
           context: ./nginx
           file: ./nginx/Dockerfile
           push: true
-          tags: ${{ secrets.DOCKER_HUB_USERNAME }}/nginx-net1:latest
+          tags: |
+            ${{ secrets.DOCKER_HUB_USERNAME }}/nginx-net1:${{ steps.vars.outputs.commit_hash }}
+            ${{ secrets.DOCKER_HUB_USERNAME }}/nginx-net1:latest
+  
+  update-manifest:
+    runs-on: ubuntu-latest
+    needs: [check-if-manifest-update, push-to-registry-next, push-to-registry-nginx]
+    if: needs.check-if-manifest-update.outputs.is-github-actions == 'false'
+    steps:
+
+      - name: Extract commit hash
+        id: vars
+        run: echo "::set-output name=commit_hash::$(echo ${{ github.sha }} | cut -c1-7)"
+
+      - name: Update Kubernetes manifest
+        run: |
+          sed -i 's|image: jjmoner17/redoxforge-website-main:.*|image: jjmoner17/redoxforge-website-main:${{ steps.vars.outputs.commit_hash }}|g' ./k8s/redoxforge-main-deployment.yaml 
+          sed -i 's|image: jjmoner17/nginx-net1:.*|image: jjmoner17/nginx-net1:${{ steps.vars.outputs.commit_hash }}|g' ./k8s/redoxforge-main-deployment.yaml 
+      
+          - name: Commit and push updated manifest
+          run: |
+            git config --global user.name 'github-actions'
+            git config --global user.email 'github-actions@github.com'
+            git add ./k8s/redoxforge-main-deployment.yaml
+            git commit -m "Update deployment manifest. TAG: ${{ steps.vars.outputs.commit_hash }}"
+            git push origin main
