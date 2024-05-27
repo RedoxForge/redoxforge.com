@@ -4,7 +4,7 @@ kind: Namespace
 metadata:
   name: redoxforge-webservices-main
 ---
-apiVersion: apps/v1
+piVersion: apps/v1
 kind: Deployment
 metadata:
   name: cloudflared
@@ -33,8 +33,7 @@ spec:
         - 0.0.0.0:2000
         - run
         args:
-        - --token
-        - eyJhIjoiMjA0ODJkMTkyMWI5OTk2ZTQ3MmMyMjFlNmEwYjdjOTYiLCJ0IjoiM2Y2MjcxYTktNWRiYy00YjM1LTk4YWMtMjdiMWQ0ZjZkMDM2IiwicyI6Ill6azBNMkZtWTJRdFlXUTVaUzAwWW1NMExXSXdNRGN0T0RZNU9EazFZams0T1RNMSJ9
+        - --token=$(TOKEN)
         image: cloudflare/cloudflared:latest
         name: cloudflared
         livenessProbe:
@@ -46,6 +45,12 @@ spec:
           failureThreshold: 1
           initialDelaySeconds: 10
           periodSeconds: 10
+        env:
+        - name: TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: cloudflared-token
+              key: token  
 ---
 apiVersion: apps/v1
 kind: Deployment
