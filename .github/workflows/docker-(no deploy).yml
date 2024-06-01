@@ -4,9 +4,14 @@ on:
   push:
     branches:
       - "*" 
+    branches-ignore:
+      - main
+
   pull_request:
     branches:
       - "*"
+    branches-ignore:
+      - main
 
 jobs:
   compile-image-and-run:
