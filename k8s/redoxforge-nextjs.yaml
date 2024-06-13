@@ -25,7 +25,7 @@ spec:
         - containerPort: 3000
         resources:
             limits:
-              cpu: "500m"
+              cpu: "1000m"
               memory: "2048Mi"
         securityContext:
           runAsUser: 1000
@@ -50,8 +50,8 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: next-net1
-  minReplicas: 2
-  maxReplicas: 8
+  minReplicas: 1
+  maxReplicas: 4
   metrics:
   - type: Resource
     resource:
