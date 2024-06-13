@@ -110,7 +110,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: jjmoner17/nginx-net1:17e36ea
+          image: jjmoner17/nginx-net1:dda3c29
           ports:
             - containerPort: 8080
           resources:
@@ -185,7 +185,7 @@ spec:
       automountServiceAccountToken: false
       containers:
       - name: next-net1
-        image: jjmoner17/redoxforge-website-main:17e36ea
+        image: jjmoner17/redoxforge-website-main:dda3c29
         ports:
         - containerPort: 3000
         resources:
