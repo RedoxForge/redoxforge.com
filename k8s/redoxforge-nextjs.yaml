@@ -37,8 +37,18 @@ spec:
           capabilities:
             drop:
               - ALL
+        volumeMounts:
+          - name: next-cache
+            mountPath: /app/.next/cache
+          - name: next-cache-images
+            mountPath: /app/.next/cache/images
       imagePullSecrets:
         - name: dockerhub-secret
+      volumes:
+        - name: next-cache
+          emptyDir: {}
+        - name: next-cache-images
+          emptyDir: {}
 ---
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
