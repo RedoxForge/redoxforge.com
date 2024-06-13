@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: jjmoner17/nginx-net1:8f11614
+          image: jjmoner17/nginx-net1:81360e1
           ports:
             - containerPort: 8080
           resources:
