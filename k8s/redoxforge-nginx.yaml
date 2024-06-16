@@ -42,14 +42,17 @@ spec:
               mountPath: /var/cache/nginx
             - name: nginx-run
               mountPath: /var/run
+            - name: nginx-log
+              mountPath: /var/log
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: dockerhub-secret
       volumes:
         - name: nginx-cache
           emptyDir: {}
-
         - name: nginx-run
+          emptyDir: {}
+        - name: nginx-log
           emptyDir: {}
 ---
 apiVersion: autoscaling/v2
