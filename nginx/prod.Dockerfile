@@ -115,6 +115,7 @@ COPY --from=build /etc/nginx/modules/ngx_http_modsecurity_module.so /etc/nginx/m
 COPY --from=build /usr/local/lib/liblmdb.so /usr/local/lib/
 COPY --from=build /usr/share/TLS/dhparam-* /etc/ssl/certs/
 COPY --from=build /etc/modsecurity.d/unicode.mapping /etc/modsecurity.d/unicode.mapping
+COPY --from=build /etc/modsecurity.d/unicode.mapping /etc/nginx/modsecurity.d/unicode.mapping
 COPY --from=crs_release /opt/owasp-crs /opt/owasp-crs
 COPY docker-entrypoint.d/*.sh /docker-entrypoint.d/
 
@@ -146,6 +147,16 @@ RUN set -eux; \
     ln -s /usr/local/modsecurity/lib/libmodsecurity.so.${MODSEC3_VERSION} /usr/local/modsecurity/lib/libmodsecurity.so; \
     ln -sv /opt/owasp-crs /etc/modsecurity.d/; \
     chown nginx:nginx /opt/owasp-crs /etc/modsecurity.d
+
+RUN mkdir -p /var/log/ && \
+    touch /var/log/modsec_audit.log && \
+    chown -R nginx:nginx /var/log && \
+    chmod -R 755 /var/log 
+
+RUN mkdir -p /var/run && \
+    touch /var/run/nginx.pid && \
+    chown nginx:nginx /var/run/nginx.pid && \
+    chmod 755 /var/run/nginx.pid
 
 USER nginx
 
