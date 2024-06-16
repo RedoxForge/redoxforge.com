@@ -150,6 +150,8 @@ RUN set -eux; \
 
 RUN mkdir -p /var/log/ && \
     touch /var/log/modsec_audit.log && \
+    touch /var/log/nginx/error.log && \
+    touch /var/log/nginx/access.log && \
     chown -R nginx:nginx /var/log && \
     chmod -R 755 /var/log 
 
