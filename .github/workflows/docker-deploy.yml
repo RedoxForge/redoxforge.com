@@ -82,7 +82,7 @@ jobs:
         uses: docker/build-push-action@v5.3.0
         with:
           context: ./nginx
-          file: ./nginx/Dockerfile
+          file: ./nginx/prod.Dockerfile
           push: true
           tags: |
             ${{ secrets.DOCKER_HUB_USERNAME }}/nginx-net1:${{ steps.vars.outputs.commit_hash }}
