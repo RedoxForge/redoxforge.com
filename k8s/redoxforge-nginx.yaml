@@ -31,7 +31,7 @@ spec:
             runAsGroup: 1000
             runAsNonRoot: false
             allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
+            readOnlyRootFilesystem: false
             privileged: false
             capabilities:
               drop:
@@ -44,10 +44,6 @@ spec:
               mountPath: /var/run
             - name: nginx-log
               mountPath: /var/log
-            - name: modsecurity
-              mountPath: /etc/modsecurity.d
-            - name: nginx
-              mountPath: /etc/nginx
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: dockerhub-secret
@@ -57,10 +53,6 @@ spec:
         - name: nginx-run
           emptyDir: {}
         - name: nginx-log
-          emptyDir: {}
-        - name: modsecurity
-          emptyDir: {}
-        - name: nginx
           emptyDir: {}
 ---
 apiVersion: autoscaling/v2
