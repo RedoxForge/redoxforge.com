@@ -44,6 +44,8 @@ spec:
               mountPath: /var/run
             - name: nginx-log
               mountPath: /var/log
+            - name: modsecurity
+              mountPath: /etc/modsecurity.d
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: dockerhub-secret
@@ -53,6 +55,8 @@ spec:
         - name: nginx-run
           emptyDir: {}
         - name: nginx-log
+          emptyDir: {}
+        - name: modsecurity
           emptyDir: {}
 ---
 apiVersion: autoscaling/v2
