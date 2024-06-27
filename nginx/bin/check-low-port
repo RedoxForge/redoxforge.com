@@ -1,5 +1,7 @@
 #!/bin/sh
 
+PORT=8080
+SSL_PORT=8443
 if [ "${PORT}" -lt 1024 ] || [ "${SSL_PORT}" -lt 1024 ]; then
   cat<<EOF
 ERROR: you are using PORT=${PORT} and SSL_PORT=${SSL_PORT}

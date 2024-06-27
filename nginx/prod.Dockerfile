@@ -109,6 +109,35 @@ ARG LMDB_VERSION="0.9.31"
 ARG LUA_VERSION="5.3"
 ARG LUA_MODULES= ["lua-zlib", "lua-socket"]
 
+LABEL maintainer="God himself <god@god.int>"
+
+# you have finally bested me :(
+ENV \
+    METRICS_ALLOW_FROM='127.0.0.0/24' \
+    METRICS_DENY_FROM='all' \
+    PARANOIA=1 \
+    ANOMALY_INBOUND=5 \
+    ANOMALY_OUTBOUND=4 \
+    BLOCKING_PARANOIA=1 \
+    ENFORCE_BODYPROC_URLENCODED=1 \
+    ALLOWED_METHODS="GET HEAD POST OPTIONS" \
+    ALLOWED_REQUEST_CONTENT_TYPE='|application/x-www-form-urlencoded| |multipart/form-data| |multipart/related| |text/xml| |application/xml| |application/soap+xml| |application/json| |application/cloudevents+json| |application/cloudevents-batch+json|' \
+    ALLOWED_REQUEST_CONTENT_TYPE_CHARSET='utf-8|iso-8859-1|iso-8859-15|windows-1252' \
+    ALLOWED_HTTP_VERSIONS="HTTP/1.0 HTTP/1.1 HTTP/2 HTTP/2.0" \
+    RESTRICTED_EXTENSIONS=".asa/ .asax/ .ascx/ .axd/ .backup/ .bak/ .bat/ .cdx/ .cer/ .cfg/ .cmd/ .com/ .config/ .conf/ .cs/ .csproj/ .csr/ .dat/ .db/ .dbf/ .dll/ .dos/ .htr/ .htw/ .ida/ .idc/ .idq/ .inc/ .ini/ .key/ .licx/ .lnk/ .log/ .mdb/ .old/ .pass/ .pdb/ .pol/ .printer/ .pwd/ .rdb/ .resources/ .resx/ .sql/ .swp/ .sys/ .vb/ .vbs/ .vbproj/ .vsdisco/ .webinfo/ .xsd/ .xsx/" \
+    RESTRICTED_HEADERS_BASIC="/content-encoding/ /proxy/ /lock-token/ /content-range/ /if/ /x-http-method-override/ /x-http-method/ /x-method-override/" \
+    RESTRICTED_HEADERS_EXTENDED="/accept-charset/" \
+    STATIC_EXTENSIONS="/.jpg/ /.jpeg/ /.png/ /.gif/ /.js/ /.css/ /.ico/ /.svg/ /.webp/" \
+    #######################################################
+    # CRS Variables with Default Value unlimited
+    #######################################################
+    MAX_NUM_ARGS=255 \
+    ARG_NAME_LENGTH=100 \
+    ARG_LENGTH=400 \
+    TOTAL_ARG_LENGTH=64000 \
+    MAX_FILE_SIZE=1048576 \
+    COMBINED_FILE_SIZES=1048576 
+
 #modsecurity shit
 COPY --from=build /usr/local/modsecurity/lib/libmodsecurity.so.${MODSEC3_VERSION} /usr/local/modsecurity/lib/
 COPY --from=build /etc/nginx/modules/ngx_http_modsecurity_module.so /etc/nginx/modules/ngx_http_modsecurity_module.so
@@ -141,7 +170,6 @@ RUN set -eux; \
     apt-get clean; \
     mkdir /etc/nginx/ssl; \
     # Remove existing symbolic link if it exists
-    [ -e /usr/local/modsecurity/lib/libmodsecurity.so ] && rm /usr/local/modsecurity/lib/libmodsecurity.so; \
     ln -s /usr/local/modsecurity/lib/libmodsecurity.so.${MODSEC3_VERSION} /usr/local/modsecurity/lib/libmodsecurity.so.3.0; \
     ln -s /usr/local/modsecurity/lib/libmodsecurity.so.${MODSEC3_VERSION} /usr/local/modsecurity/lib/libmodsecurity.so.3; \
     ln -s /usr/local/modsecurity/lib/libmodsecurity.so.${MODSEC3_VERSION} /usr/local/modsecurity/lib/libmodsecurity.so; \
@@ -159,6 +187,14 @@ RUN mkdir -p /var/run && \
     touch /var/run/nginx.pid && \
     chown nginx:nginx /var/run/nginx.pid && \
     chmod 755 /var/run/nginx.pid
+
+RUN mkdir -p /etc/nginx/security && \
+    chown nginx:nginx /etc/nginx/security && \
+    chmod -R 755 /etc/nginx/security
+
+RUN mkdir -p /etc/nginx/conf.d && \
+    chown nginx:nginx /etc/nginx/conf.d&& \
+    chmod -R 755 /etc/nginx/conf.d
 
 USER nginx
 
