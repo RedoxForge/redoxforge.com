@@ -20,7 +20,7 @@ spec:
       automountServiceAccountToken: false
       containers:
       - name: next-net1
-        image: jjmoner17/redoxforge-website-main:363412f
+        image: jjmoner17/redoxforge-website-main:bc37e03
         ports:
         - containerPort: 3000
         resources:
