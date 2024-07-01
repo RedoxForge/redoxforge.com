@@ -4,7 +4,7 @@ metadata:
   name: next-net1
   namespace: redoxforge-webservices-main
   annotations:
-    argocd-image-updater.argoproj.io/image-list: next-net1=jjmoner17/redoxforge-website-main:latest
+    argocd-image-updater.argoproj.io/image-list: jjmoner17/redoxforge-website-main:latest
     argocd-image-updater.argoproj.io/next-net1.update-strategy: digest
     argocd-image-updater.argoproj.io/next-net1.pull-secret: dockerhub-secret
     argocd-image-updater.argoproj.io/write-back-method: argocd
