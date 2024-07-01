@@ -7,6 +7,7 @@ metadata:
     argocd-image-updater.argoproj.io/image-list: next-net1=jjmoner17/redoxforge-website-main:latest
     argocd-image-updater.argoproj.io/next-net1.update-strategy: digest
     argocd-image-updater.argoproj.io/next-net1.pull-secret: dockerhub-secret
+    argocd-image-updater.argoproj.io/write-back-method: argocd
 spec:
   replicas: 1
   selector:
@@ -20,7 +21,7 @@ spec:
       automountServiceAccountToken: false
       containers:
       - name: next-net1
-        image: jjmoner17/redoxforge-website-main:bc37e03
+        image: jjmoner17/redoxforge-website-main:latest
         ports:
         - containerPort: 3000
         resources:

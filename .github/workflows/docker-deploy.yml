@@ -59,57 +59,29 @@ jobs:
             NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
             NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
 #           NEXT_PRIVATE_SUPABASE_SERVICE_KEY=${{ secrets.NEXT_PRIVATE_SUPABASE_SERVICE_KEY }}
-
-  push-to-nginx-registry:
-    runs-on: ubuntu-latest
-    needs: [check-if-manifest-update]
-    if: needs.check-if-manifest-update.outputs.is-github-actions == 'false'
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4.1.6
-
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3.1.0
-        with:
-          username: ${{ secrets.DOCKER_HUB_USERNAME }}
-          password: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
-
-      - name: Extract commit hash
-        id: vars
-        run: echo "::set-output name=commit_hash::$(echo ${{ github.sha }} | cut -c1-7)"
-
-      - name: Push Nginx Docker Image
-        uses: docker/build-push-action@v5.3.0
-        with:
-          context: ./nginx
-          file: ./nginx/prod.Dockerfile
-          push: true
-          tags: |
-            ${{ secrets.DOCKER_HUB_USERNAME }}/nginx-net1:${{ steps.vars.outputs.commit_hash }}
-            ${{ secrets.DOCKER_HUB_USERNAME }}/nginx-net1:latest
   
-  update-manifest:
-    runs-on: ubuntu-latest
-    needs: [check-if-manifest-update, push-to-next-registry, push-to-nginx-registry]
-    if: needs.check-if-manifest-update.outputs.is-github-actions == 'false'
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4.1.6
-
-      - name: Extract commit hash
-        id: vars
-        run: echo "::set-output name=commit_hash::$(echo ${{ github.sha }} | cut -c1-7)"
-
-      - name: Update Kubernetes manifest
-        run: |
-          sed -i 's|image: jjmoner17/redoxforge-website-main:.*|image: jjmoner17/redoxforge-website-main:${{ steps.vars.outputs.commit_hash }}|g' ./k8s/redoxforge-nextjs.yaml 
-          sed -i 's|image: jjmoner17/nginx-net1:.*|image: jjmoner17/nginx-net1:${{ steps.vars.outputs.commit_hash }}|g' ./k8s/redoxforge-nginx.yaml 
-      
-      - name: Commit and push updated manifest
-        run: |
-          git config --global user.name 'github-actions'
-          git config --global user.email 'github-actions@github.com'
-          git add ./k8s/redoxforge-nginx.yaml
-          git add ./k8s/redoxforge-nextjs.yaml
-          git commit -m "Update deployment manifest. TAG: ${{ steps.vars.outputs.commit_hash }}"
-          git push origin main
+#  update-manifest:
+#    runs-on: ubuntu-latest
+#    needs: [check-if-manifest-update, push-to-next-registry, push-to-nginx-registry]
+#    if: needs.check-if-manifest-update.outputs.is-github-actions == 'false'
+#    steps:
+#      - name: Checkout repository
+#        uses: actions/checkout@v4.1.6
+#
+#      - name: Extract commit hash
+#        id: vars
+#        run: echo "::set-output name=commit_hash::$(echo ${{ github.sha }} | cut -c1-7)"
+#
+#      - name: Update Kubernetes manifest
+#        run: |
+#          sed -i 's|image: jjmoner17/redoxforge-website-main:.*|image: jjmoner17/redoxforge-website-main:${{ steps.vars.outputs.commit_hash }}|g' ./k8s/redoxforge-nextjs.yaml 
+#          sed -i 's|image: jjmoner17/nginx-net1:.*|image: jjmoner17/nginx-net1:${{ steps.vars.outputs.commit_hash }}|g' ./k8s/redoxforge-nginx.yaml 
+#      
+#      - name: Commit and push updated manifest
+#        run: |
+#          git config --global user.name 'github-actions'
+#          git config --global user.email 'github-actions@github.com'
+#          git add ./k8s/redoxforge-nginx.yaml
+#          git add ./k8s/redoxforge-nextjs.yaml
+#          git commit -m "Update deployment manifest. TAG: ${{ steps.vars.outputs.commit_hash }}"
+#          git push origin main
