@@ -67,7 +67,7 @@ const UserHeader = ({ user, loading, wiki }) => {
     </div>
   );
 
-  const UserDisplay = ({ statusText, statusColor, loginLinkText, registerLinkText, linkText, loginHref, registerHref, imageLoader, src }) => (
+  const UserDisplay = ({ statusText, statusColor, loginLinkText, linkText, loginHref, imageLoader, src }) => (
     <div className="flex items-center justify-center space-x-4 text-xs">
       <Image
         className="bg-accent dark:bg-dark-accent bg-opacity-50 rounded"
@@ -88,14 +88,6 @@ const UserHeader = ({ user, loading, wiki }) => {
               rel="prefetch"
             >
               {loginLinkText}
-            </Link>
-            <span> | </span>
-            <Link
-              className="hover:underline"
-              href={registerHref}
-              rel="prefetch"
-            >
-              {registerLinkText}
             </Link>
           </>
         ) : (
@@ -118,9 +110,6 @@ const UserHeader = ({ user, loading, wiki }) => {
       loginLinkText="Log in"
       loginHref="/login"
       imageLoader={imageLoader}
-
-      registerLinkText="Register"
-      registerHref="/register"
       src="null"
     />
   );
@@ -132,7 +121,6 @@ const UserHeader = ({ user, loading, wiki }) => {
       linkText={name ? name : ' '}
       href="/account"
       loginHref="/login"
-      registerHref="/register"
       imageLoader={imageLoader}
       src={name}
       
