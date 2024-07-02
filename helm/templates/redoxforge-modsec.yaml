@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: {{ .Values.images.nginx.repository }}:{{ .Values.images.nginx.tag }}
+          image: "{{ .Values.images.nginx.repository }}:{{ .Values.images.nginx.tag }}"
           ports:
             - containerPort: 8443
           env:

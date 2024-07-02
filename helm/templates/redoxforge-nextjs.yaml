@@ -22,7 +22,7 @@ spec:
       automountServiceAccountToken: false
       containers:
       - name: next-net1
-        image: {{ .Values.images.next-net1.repository }}:{{ .Values.images.next-net1.tag }}
+        image: "{{ .Values.images.next-net1.repository }}:{{ .Values.images.next-net1.tag }}"
         ports:
         - containerPort: 3000
         resources:
