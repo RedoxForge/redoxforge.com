@@ -1,5 +1,5 @@
 images:
-  next-net1:
+  nextNet1:
     repository: jjmoner17/redoxforge-website-main
     tag: latest
   nginx:
@@ -8,4 +8,3 @@ images:
   cloudflared:
     repository: cloudflare/cloudflared
     tag: latest
-  
