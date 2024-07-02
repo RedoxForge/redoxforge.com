@@ -31,7 +31,7 @@ export default function Wiki() {
   const sections = [
     {
       title: 'Resources',
-      description: 'Dive deep into the wealth of resources that our server provides. Learn what each resource is, how it functions, and how it can elevate your gameplay experience. test1',
+      description: 'Dive deep into the wealth of resources that our server provides. Learn what each resource is, how it functions, and how it can elevate your gameplay experience. test123',
       link: '/wiki/resources/Introduction',
       svg: (
         <svg viewBox="0 0 16 16" className="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 12V5l-.009-3H3v10.5m0 0A1.5 1.5 0 0 0 4.5 14H13v-1.65L12.991 11H4.5A1.5 1.5 0 0 0 3 12.5ZM5.005 2v4l1.5-1.695L8.005 6V2h-3Z" stroke="currentColor" strokeMiterlimit="10" strokeLinejoin="bevel"></path></svg>
