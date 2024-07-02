@@ -1,0 +1,11 @@
+images:
+  next-net1:
+    repository: jjmoner17/redoxforge-website-main
+    tag: latest
+  nginx:
+    repository: jjmoner17/modsecurity
+    tag: nginx-alpine
+  cloudflared:
+    repository: cloudflare/cloudflared
+    tag: latest
+  

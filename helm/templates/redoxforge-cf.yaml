@@ -30,7 +30,7 @@ spec:
             - run
           args:
             - --token=$(TOKEN)
-          image: cloudflare/cloudflared:latest
+          image: {{ .Values.images.cloudflared.repository }}:{{ .Values.images.cloudflared.tag }}
           name: cloudflared
           resources:
             limits:
