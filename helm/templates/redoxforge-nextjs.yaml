@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: next-net1
+  namespace: redoxforge-webservices-main
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: next-net1=jjmoner17/redoxforge-website-main:latest
+    argocd-image-updater.argoproj.io/next-net1.update-strategy: digest
+    argocd-image-updater.argoproj.io/next-net1.pull-secret: pullsecret:redoxforge-webservices-main/dockerhub-secret
+    argocd-image-updater.argoproj.io/write-back-method: argocd
+    argocd-image-updater.argoproj.io/next.net1.force-update: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: next-net1
+  template:
+    metadata:
+      labels:
+        app: next-net1
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: next-net1
+        image: jjmoner17/redoxforge-website-main:latest
+        ports:
+        - containerPort: 3000
+        resources:
+            limits:
+              cpu: "1000m"
+              memory: "2048Mi"
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false
+          privileged: false
+          capabilities:
+            drop:
+              - ALL
+        volumeMounts:
+          - name: next-cache
+            mountPath: /app/.next/cache
+          - name: next-cache-images
+            mountPath: /app/.next/cache/images
+      imagePullSecrets:
+        - name: dockerhub-secret
+      volumes:
+        - name: next-cache
+          emptyDir: {}
+        - name: next-cache-images
+          emptyDir: {}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: nextjs-hpa
+  namespace: redoxforge-webservices-main
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: next-net1
+  minReplicas: 1
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 50
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: next-net1
+  namespace: redoxforge-webservices-main
+spec:
+  selector:
+    app: next-net1
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP
