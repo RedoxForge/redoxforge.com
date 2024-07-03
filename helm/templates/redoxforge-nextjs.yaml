@@ -3,12 +3,12 @@ kind: Deployment
 metadata:
   name: nextjs
   namespace: redoxforge-webservices-main
-  annotations:
-    argocd-image-updater.argoproj.io/image-list: nextjs=jjmoner17/redoxforge-website-main:latest
-    argocd-image-updater.argoproj.io/nextjs.update-strategy: digest
-    argocd-image-updater.argoproj.io/nextjs.pull-secret: pullsecret:redoxforge-webservices-main/dockerhub-secret
-    argocd-image-updater.argoproj.io/write-back-method: argocd
-    argocd-image-updater.argoproj.io/next.net1.force-update: "true"
+#  annotations:
+#    argocd-image-updater.argoproj.io/image-list: nextjs=jjmoner17/redoxforge-website-main:latest
+#    argocd-image-updater.argoproj.io/nextjs.update-strategy: digest
+#    argocd-image-updater.argoproj.io/nextjs.pull-secret: pullsecret:redoxforge-webservices-main/dockerhub-secret
+#    argocd-image-updater.argoproj.io/write-back-method: argocd
+#    argocd-image-updater.argoproj.io/next.net1.force-update: "true"
 spec:
   replicas: 2
   selector:

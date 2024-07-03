@@ -22,17 +22,17 @@ spec:
           app: cloudflared
     - podSelector:
         matchLabels:
-          app: next-net1
+          app: nextjs
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: allow-next-net1-access
+  name: allow-nextjs-access
   namespace: redoxforge-webservices-main
 spec:
   podSelector:
     matchLabels:
-      app: next-net1
+      app: nextjs
   policyTypes:
   - Ingress
   ingress:
