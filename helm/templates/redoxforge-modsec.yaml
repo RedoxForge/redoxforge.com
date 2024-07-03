@@ -34,7 +34,7 @@ spec:
               value: "redoxforge.com www.redoxforge.com play.redoxforge.com"
 
             - name: BACKEND
-              value: "http://next-net1.redoxforge-webservices-main.svc.cluster.local:3000/"
+              value: "http://nextjs.redoxforge-webservices-main.svc.cluster.local:3000/"
 
           resources:
             limits:
