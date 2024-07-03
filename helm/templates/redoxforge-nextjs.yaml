@@ -1,28 +1,28 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: next-net1
+  name: nextjs
   namespace: redoxforge-webservices-main
   annotations:
-    argocd-image-updater.argoproj.io/image-list: next-net1=jjmoner17/redoxforge-website-main:latest
-    argocd-image-updater.argoproj.io/next-net1.update-strategy: digest
-    argocd-image-updater.argoproj.io/next-net1.pull-secret: pullsecret:redoxforge-webservices-main/dockerhub-secret
+    argocd-image-updater.argoproj.io/image-list: nextjs=jjmoner17/redoxforge-website-main:latest
+    argocd-image-updater.argoproj.io/nextjs.update-strategy: digest
+    argocd-image-updater.argoproj.io/nextjs.pull-secret: pullsecret:redoxforge-webservices-main/dockerhub-secret
     argocd-image-updater.argoproj.io/write-back-method: argocd
     argocd-image-updater.argoproj.io/next.net1.force-update: "true"
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: next-net1
+      app: nextjs
   template:
     metadata:
       labels:
-        app: next-net1
+        app: nextjs
     spec:
       automountServiceAccountToken: false
       containers:
-      - name: next-net1
-        image: "{{ index .Values.images.nextNet1.repository }}:{{ index .Values.images.nextNet1.tag }}"
+      - name: nextjs
+        image: "{{ index .Values.images.nextjs.repository }}:{{ index .Values.images.nextjs.tag }}"
         ports:
         - containerPort: 3000
         resources:
@@ -61,7 +61,7 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: next-net1
+    name: nextjs
   minReplicas: 1
   maxReplicas: 4
   metrics:
@@ -75,11 +75,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: next-net1
+  name: nextjs
   namespace: redoxforge-webservices-main
 spec:
   selector:
-    app: next-net1
+    app: nextjs
   ports:
     - protocol: TCP
       port: 3000

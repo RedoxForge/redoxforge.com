@@ -1,5 +1,5 @@
 images:
-  nextNet1:
+  nextjs:
     repository: jjmoner17/redoxforge-website-main
     tag: latest
   nginx:
