@@ -39,7 +39,7 @@ spec:
           resources:
             limits:
               cpu: "125m"
-              memory: "512Mi"
+              memory: "256Mi"
           securityContext:
             runAsUser: 101
             runAsGroup: 101
