@@ -34,7 +34,7 @@ spec:
           name: cloudflared
           resources:
             limits:
-              cpu: "500m"
+              cpu: "125m"
               memory: "256Mi"
           securityContext:
             runAsUser: 1000

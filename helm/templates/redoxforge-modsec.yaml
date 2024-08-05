@@ -38,7 +38,7 @@ spec:
 
           resources:
             limits:
-              cpu: "250m"
+              cpu: "125m"
               memory: "512Mi"
           securityContext:
             runAsUser: 101
