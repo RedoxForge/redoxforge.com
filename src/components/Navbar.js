@@ -223,6 +223,15 @@ const Navbar = () => {
       </li>
       <li>
         <NavLink
+            href="/forums"
+            active={pathname === "/forums"}
+            onClick={() => setIsOpen(false)}
+        >
+          FORUMS
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
           href="/store"
           active={pathname === "/store"}
           onClick={() => setIsOpen(false)}
